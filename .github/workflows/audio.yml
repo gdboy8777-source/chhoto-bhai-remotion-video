@@ -1,0 +1,16 @@
+name: Audio mix (narration + SFX)
+on:
+  workflow_dispatch:
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install numpy
+      - run: sudo apt-get install -y ffmpeg || true
+      - run: python tools/mix_audio.py
+      - uses: actions/upload-artifact@v4
+        with: { name: final-audio, path: "out/final_audio.m4a\nout/sfx_log.json" }
